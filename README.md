@@ -1,8 +1,13 @@
 # genQR – Tạo mã QR hàng loạt
 
 ## Chạy
-Bấm đúp **run.bat**. Lần đầu nó tự cài 2 thư viện `qrcode` và `Pillow` (cần mạng), sau đó mở ứng dụng.
-Máy cần có **Python 3.9+** (https://www.python.org/downloads/ – khi cài nhớ tick "Add python.exe to PATH").
+**Cách nhanh nhất:** tải [`release/genQR.exe`](release/genQR.exe) rồi bấm đúp – không cần cài gì (Windows 10/11 64-bit).
+Lần đầu Windows SmartScreen có thể cảnh báo, bấm **More info → Run anyway**.
+
+**Chạy từ mã nguồn:** bấm đúp **run.bat**. Nếu máy chưa có Python, nó tự tải và cài Python 3.13 (cho user hiện tại, không cần admin),
+rồi tự cài `qrcode` và `Pillow` (cần mạng ở lần đầu), sau đó mở ứng dụng.
+
+**Đóng gói lại exe:** bấm đúp **build.bat** → ra file `release\genQR.exe`.
 
 ## Dùng
 1. Dán mã vào ô bên trái, **mỗi dòng một mã** (hoặc bấm **Mở file** để nạp .txt / .csv – với CSV lấy cột đầu tiên).
@@ -17,4 +22,6 @@ Nội dung quá dài để vừa một mã QR sẽ bị bỏ qua và có cảnh 
 ## File
 - `app.py` – giao diện
 - `core.py` – tạo QR, vẽ nhãn, xuất ZIP
+- `run.bat` – chạy từ mã nguồn (tự cài Python + thư viện)
+- `build.bat` – đóng gói thành `release/genQR.exe`
 - `tests/` – kiểm thử (`python -m pytest tests`, cần thêm `opencv-python`, `numpy`, `pytest`)
