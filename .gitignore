@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.zip
+*.zip.part
+.pytest_cache/
